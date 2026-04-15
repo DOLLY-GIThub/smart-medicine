@@ -1,0 +1,303 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B3E;--navy2:#142050;--accent:#7B5CF5;--accent2:#5B8BF5;--green:#22C9A0;--red:#FF5F6D;--amber:#FFB340;--card:#1A2654;--card2:#1E2E66;--text:#E8EEFF;--muted:#8892C0;--border:rgba(120,140,255,0.15);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden}
+.app{max-width:420px;margin:0 auto;background:var(--navy);min-height:100vh;position:relative;padding-bottom:80px}
+.statusbar{display:flex;justify-content:space-between;padding:14px 20px 6px;font-size:12px;color:var(--muted)}
+.header{padding:10px 20px 16px;display:flex;justify-content:space-between;align-items:center}
+.header-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--text)}
+.header-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.greeting-card{margin:0 20px 20px;background:linear-gradient(135deg,#2A1F6E,#1A3A70);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.greeting-card::before{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:rgba(123,92,245,0.2);border-radius:50%}
+.greeting-card::after{content:'';position:absolute;bottom:-20px;left:40px;width:80px;height:80px;background:rgba(91,139,245,0.15);border-radius:50%}
+.gc-label{font-size:12px;color:rgba(200,210,255,0.7);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px}
+.gc-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin-bottom:14px}
+.gc-stats{display:flex;gap:20px}
+.gc-stat{text-align:center}
+.gc-stat-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--green)}
+.gc-stat-num.warn{color:var(--amber)}
+.gc-stat-label{font-size:11px;color:rgba(200,210,255,0.6);margin-top:2px}
+.section-header{display:flex;justify-content:space-between;align-items:center;padding:0 20px;margin-bottom:12px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
+.see-all{font-size:12px;color:var(--accent);cursor:pointer}
+.med-list{display:flex;flex-direction:column;gap:10px;padding:0 20px;margin-bottom:24px}
+.med-card{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;border:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.med-card:hover{background:var(--card2)}
+.med-card.taken{opacity:0.6}
+.pill-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.pill-icon.purple{background:rgba(123,92,245,0.2)}
+.pill-icon.blue{background:rgba(91,139,245,0.2)}
+.pill-icon.green{background:rgba(34,201,160,0.2)}
+.pill-icon.amber{background:rgba(255,179,64,0.2)}
+.med-info{flex:1;min-width:0}
+.med-name{font-weight:600;font-size:14px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.med-detail{font-size:12px;color:var(--muted)}
+.med-time{text-align:right;flex-shrink:0}
+.med-time-label{font-size:13px;font-weight:600;color:var(--accent2)}
+.med-dose{font-size:11px;color:var(--muted);margin-top:2px}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;margin-top:4px}
+.badge.taken{background:rgba(34,201,160,0.15);color:var(--green)}
+.badge.missed{background:rgba(255,95,109,0.15);color:var(--red)}
+.badge.upcoming{background:rgba(123,92,245,0.15);color:var(--accent)}
+.check-btn{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.check-btn.done{background:var(--green);border-color:var(--green)}
+.check-btn svg{width:14px;height:14px}
+.progress-section{padding:0 20px;margin-bottom:24px}
+.progress-card{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.progress-pct{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--green)}
+.progress-label{font-size:13px;color:var(--muted)}
+.progress-bar-wrap{background:rgba(255,255,255,0.08);border-radius:20px;height:10px;overflow:hidden;margin-bottom:8px}
+.progress-bar{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--green));transition:width 0.6s ease}
+.progress-days{display:flex;gap:6px;margin-top:12px}
+.day-dot{flex:1;height:6px;border-radius:3px}
+.day-dot.done{background:var(--green)}
+.day-dot.today{background:var(--accent)}
+.day-dot.empty{background:rgba(255,255,255,0.1)}
+.alert-section{padding:0 20px;margin-bottom:24px}
+.alert-card{background:rgba(255,95,109,0.1);border:1px solid rgba(255,95,109,0.25);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.alert-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,95,109,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.alert-text{flex:1}
+.alert-title{font-size:13px;font-weight:600;color:var(--red)}
+.alert-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.dismiss-btn{font-size:12px;color:var(--red);background:transparent;border:1px solid rgba(255,95,109,0.3);border-radius:8px;padding:5px 10px;cursor:pointer}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:420px;background:rgba(13,27,62,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;padding:10px 0 20px;z-index:10}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px}
+.nav-icon{font-size:20px}
+.nav-label{font-size:10px;color:var(--muted)}
+.nav-item.active .nav-label{color:var(--accent)}
+.fab{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateX(140px);width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 4px 20px rgba(123,92,245,0.5);z-index:11;transition:transform 0.2s}
+.fab:hover{transform:translateX(-50%) translateX(140px) scale(1.08)}
+.modal-overlay{position:fixed;inset:0;background:rgba(5,10,30,0.85);z-index:20;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{width:420px;background:#162047;border-radius:28px 28px 0 0;padding:24px 20px 40px;transform:translateY(100%);transition:transform 0.3s ease}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-handle{width:40px;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;margin:0 auto 20px}
+.modal-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.modal-pill-info{display:flex;gap:14px;margin-bottom:20px}
+.mpi-box{flex:1;background:var(--card);border-radius:14px;padding:12px;border:1px solid var(--border)}
+.mpi-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.mpi-val{font-size:14px;font-weight:600}
+.confirm-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:14px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:white;cursor:pointer;transition:opacity 0.15s}
+.confirm-btn:hover{opacity:0.9}
+.close-btn{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.1);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:center}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--green);color:#0a2a1f;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;z-index:30;transition:transform 0.35s ease;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+
+<div class="app" id="app">
+  <div class="statusbar"><span>9:41 AM</span><span>⚡ 87%</span></div>
+
+  <div class="header">
+    <div>
+      <div class="header-title">MedSync</div>
+      <div class="header-sub">Wed, April 15</div>
+    </div>
+    <div class="avatar">MJ</div>
+  </div>
+
+  <div class="greeting-card">
+    <div class="gc-label">Today's Overview</div>
+    <div class="gc-title">2 of 4 doses taken — keep it up!</div>
+    <div class="gc-stats">
+      <div class="gc-stat"><div class="gc-stat-num" id="taken-count">2</div><div class="gc-stat-label">Taken</div></div>
+      <div class="gc-stat"><div class="gc-stat-num warn" id="remaining-count">2</div><div class="gc-stat-label">Remaining</div></div>
+      <div class="gc-stat"><div class="gc-stat-num" style="color:var(--accent2)">7</div><div class="gc-stat-label">Day Streak</div></div>
+    </div>
+  </div>
+
+  <div class="alert-section" id="alert-section">
+    <div class="alert-card">
+      <div class="alert-icon">⚠</div>
+      <div class="alert-text">
+        <div class="alert-title">Missed dose detected</div>
+        <div class="alert-sub">Metformin 500mg was due at 8:00 AM</div>
+      </div>
+      <button class="dismiss-btn" onclick="dismissAlert()">Dismiss</button>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">Today's Schedule</div>
+    <div class="see-all">View all</div>
+  </div>
+
+  <div class="med-list">
+    <div class="med-card taken" id="med-0">
+      <div class="pill-icon green">💊</div>
+      <div class="med-info">
+        <div class="med-name">Metformin 500mg</div>
+        <div class="med-detail">With breakfast · 1 tablet</div>
+        <div class="badge taken">✓ Taken at 8:12 AM</div>
+      </div>
+      <div class="med-time">
+        <div class="med-time-label">8:00 AM</div>
+        <div class="med-dose">Morning</div>
+      </div>
+      <div class="check-btn done" style="pointer-events:none"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <div class="med-card taken" id="med-1">
+      <div class="pill-icon blue">🔵</div>
+      <div class="med-info">
+        <div class="med-name">Lisinopril 10mg</div>
+        <div class="med-detail">After breakfast · 1 tablet</div>
+        <div class="badge taken">✓ Taken at 9:03 AM</div>
+      </div>
+      <div class="med-time">
+        <div class="med-time-label">9:00 AM</div>
+        <div class="med-dose">Morning</div>
+      </div>
+      <div class="check-btn done" style="pointer-events:none"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <div class="med-card" id="med-2" onclick="openModal('Atorvastatin 20mg','With dinner · 1 tablet','2:00 PM','Afternoon',2)">
+      <div class="pill-icon amber">🟡</div>
+      <div class="med-info">
+        <div class="med-name">Atorvastatin 20mg</div>
+        <div class="med-detail">With lunch · 1 tablet</div>
+        <div class="badge upcoming">⏰ Due in 2 hrs</div>
+      </div>
+      <div class="med-time">
+        <div class="med-time-label" style="color:var(--amber)">2:00 PM</div>
+        <div class="med-dose">Afternoon</div>
+      </div>
+      <div class="check-btn" id="chk-2" onclick="event.stopPropagation();markTaken(2)"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <div class="med-card" id="med-3" onclick="openModal('Amlodipine 5mg','Before sleep · 1 tablet','9:00 PM','Night',3)">
+      <div class="pill-icon purple">🟣</div>
+      <div class="med-info">
+        <div class="med-name">Amlodipine 5mg</div>
+        <div class="med-detail">Before sleep · 1 tablet</div>
+        <div class="badge upcoming">⏰ Due at night</div>
+      </div>
+      <div class="med-time">
+        <div class="med-time-label" style="color:var(--accent)">9:00 PM</div>
+        <div class="med-dose">Night</div>
+      </div>
+      <div class="check-btn" id="chk-3" onclick="event.stopPropagation();markTaken(3)"><svg viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">Weekly Adherence</div>
+    <span style="font-size:12px;color:var(--green)">75% this week</span>
+  </div>
+  <div class="progress-section">
+    <div class="progress-card">
+      <div class="progress-top">
+        <div>
+          <div class="progress-label">Today's completion</div>
+          <div class="progress-pct" id="pct-text">50%</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;color:var(--muted)">Next dose</div>
+          <div style="font-size:14px;font-weight:600;color:var(--amber)">2:00 PM</div>
+        </div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:50%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span id="prog-label">2 of 4 taken</span><span>4 total</span></div>
+      <div class="progress-days" style="margin-top:14px">
+        <div class="day-dot done"></div><div class="day-dot done"></div><div class="day-dot done"></div><div class="day-dot done"></div><div class="day-dot done"></div><div class="day-dot today"></div><div class="day-dot empty"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:6px"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span style="color:var(--accent)">Sat</span><span>Sun</span></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active"><div class="nav-icon">🏠</div><div class="nav-label" style="color:var(--accent)">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">💊</div><div class="nav-label">Meds</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">Reports</div></div>
+    <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+  </div>
+
+  <div class="fab" onclick="openModal('New Medication','Add a new medication to your schedule','','',null)">＋</div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <button class="close-btn" onclick="closeModalDirect()">✕</button>
+    <div class="modal-title" id="m-title">Atorvastatin 20mg</div>
+    <div class="modal-sub" id="m-sub">With lunch · 1 tablet</div>
+    <div class="modal-pill-info">
+      <div class="mpi-box"><div class="mpi-label">Schedule</div><div class="mpi-val" id="m-time">2:00 PM</div></div>
+      <div class="mpi-box"><div class="mpi-label">Period</div><div class="mpi-val" id="m-period">Afternoon</div></div>
+      <div class="mpi-box"><div class="mpi-label">Refill left</div><div class="mpi-val">14 days</div></div>
+    </div>
+    <div style="background:var(--card);border-radius:14px;padding:14px;margin-bottom:16px;border:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Dosage verification</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(123,92,245,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">📷</div>
+        <div>
+          <div style="font-size:13px;font-weight:600">Scan pill before taking</div>
+          <div style="font-size:11px;color:var(--muted)">Camera verification prevents errors</div>
+        </div>
+        <div style="margin-left:auto;font-size:20px">›</div>
+      </div>
+    </div>
+    <button class="confirm-btn" id="m-confirm-btn" onclick="confirmTaken()">Mark as Taken</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Dose recorded successfully!</div>
+
+<script>
+var taken = 2, total = 4, currentMed = null;
+function openModal(name, detail, time, period, idx) {
+  currentMed = idx;
+  document.getElementById('m-title').textContent = name;
+  document.getElementById('m-sub').textContent = detail;
+  document.getElementById('m-time').textContent = time || '—';
+  document.getElementById('m-period').textContent = period || '—';
+  var btn = document.getElementById('m-confirm-btn');
+  if(idx !== null) {
+    btn.textContent = 'Mark as Taken'; btn.style.opacity='1'; btn.style.pointerEvents='auto';
+  } else {
+    btn.textContent = 'Add Medication'; btn.style.opacity='1'; btn.style.pointerEvents='auto';
+  }
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e) { if(e.target === document.getElementById('modal-overlay')) closeModalDirect(); }
+function closeModalDirect() { document.getElementById('modal-overlay').classList.remove('open'); }
+function confirmTaken() {
+  if(currentMed !== null) markTaken(currentMed);
+  closeModalDirect();
+}
+function markTaken(idx) {
+  var card = document.getElementById('med-'+idx);
+  var chk = document.getElementById('chk-'+idx);
+  if(!card || card.classList.contains('taken')) return;
+  card.classList.add('taken');
+  chk.classList.add('done');
+  chk.innerHTML = '<svg viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>';
+  var badge = card.querySelector('.badge');
+  badge.className = 'badge taken'; badge.textContent = '✓ Just taken';
+  taken++;
+  var remaining = total - taken;
+  document.getElementById('taken-count').textContent = taken;
+  document.getElementById('remaining-count').textContent = remaining;
+  var pct = Math.round(taken/total*100);
+  document.getElementById('pct-text').textContent = pct+'%';
+  document.getElementById('prog-bar').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = taken+' of '+total+' taken';
+  showToast();
+}
+function dismissAlert() {
+  var a = document.getElementById('alert-section');
+  a.style.transition='opacity 0.3s'; a.style.opacity='0';
+  setTimeout(function(){a.style.display='none'},300);
+}
+function showToast() {
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')}, 2200);
+}
+</script>
